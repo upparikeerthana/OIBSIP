@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temperature Converter</title>
+  <link rel="stylesheet" href="task3.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Temperature Converter</h1>
+
+    <!-- Input Temperature -->
+    <input type="text" id="tempInput" placeholder="Enter temperature">
+
+    <!-- From Unit -->
+    <label for="unitInput">From:</label>
+    <select id="unitInput">
+      <option value="C">Celsius (°C)</option>
+      <option value="F">Fahrenheit (°F)</option>
+      <option value="K">Kelvin (K)</option>
+    </select>
+
+    <!-- To Unit -->
+    <label for="unitOutput">To:</label>
+    <select id="unitOutput">
+      <option value="C">Celsius (°C)</option>
+      <option value="F">Fahrenheit (°F)</option>
+      <option value="K">Kelvin (K)</option>
+    </select>
+
+    <!-- Convert Button -->
+    <button id="convertBtn">Convert</button>
+
+    <!-- Display Result -->
+    <div id="result"></div>
+  </div>
+
+  <script src="task3.js"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login & Secured Page</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f4f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      width: 350px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    h1 {
+      color: #4CAF50;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      background-color: #4CAF50;
+      color: white;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    .toggle {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 20px;
+    }
+
+    .toggle button {
+      width: 48%;
+      background-color: #ddd;
+      color: #333;
+    }
+
+    .toggle button.active {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    p#message {
+      margin-top: 15px;
+      color: red;
+      font-weight: bold;
+    }
+
+    /* Hide sections initially */
+    #securedSection {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Login/Register Section -->
+    <div id="authSection">
+      <h1>User Authentication</h1>
+
+      <div class="toggle">
+        <button id="loginBtn" class="active">Login</button>
+        <button id="registerBtn">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm">
+        <input type="text" id="loginUsername" placeholder="Username" required>
+        <input type="password" id="loginPassword" placeholder="Password" required>
+        <button type="submit">Login</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" style="display:none;">
+        <input type="text" id="registerUsername" placeholder="Username" required>
+        <input type="password" id="registerPassword" placeholder="Password" required>
+        <button type="submit">Register</button>
+      </form>
+
+      <p id="message"></p>
+    </div>
+
+    <!-- Secured Section -->
+    <div id="securedSection">
+      <h1>Welcome!</h1>
+      <p id="welcomeMsg"></p>
+      <button id="logoutBtn">Logout</button>
+    </div>
+
+  </div>
+
+  <script>
+    // Elements
+    const loginBtn = document.getElementById('loginBtn');
+    const registerBtn = document.getElementById('registerBtn');
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+    const message = document.getElementById('message');
+
+    const authSection = document.getElementById('authSection');
+    const securedSection = document.getElementById('securedSection');
+    const welcomeMsg = document.getElementById('welcomeMsg');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    // Toggle forms
+    loginBtn.addEventListener('click', () => {
+      loginForm.style.display = 'block';
+      registerForm.style.display = 'none';
+      loginBtn.classList.add('active');
+      registerBtn.classList.remove('active');
+      message.textContent = '';
+    });
+
+    registerBtn.addEventListener('click', () => {
+      loginForm.style.display = 'none';
+      registerForm.style.display = 'block';
+      registerBtn.classList.add('active');
+      loginBtn.classList.remove('active');
+      message.textContent = '';
+    });
+
+    // Register user
+    registerForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const username = document.getElementById('registerUsername').value.trim();
+      const password = document.getElementById('registerPassword').value;
+
+      if (localStorage.getItem(username)) {
+        message.style.color = 'red';
+        message.textContent = "Username already exists!";
+        return;
+      }
+
+      localStorage.setItem(username, password);
+      message.style.color = 'green';
+      message.textContent = "Registration successful! You can login now.";
+      registerForm.reset();
+    });
+
+    // Login user
+    loginForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const username = document.getElementById('loginUsername').value.trim();
+      const password = document.getElementById('loginPassword').value;
+
+      const storedPassword = localStorage.getItem(username);
+
+      if (!storedPassword) {
+        message.style.color = 'red';
+        message.textContent = "Username not found!";
+      } else if (storedPassword !== password) {
+        message.style.color = 'red';
+        message.textContent = "Incorrect password!";
+      } else {
+        // Show secured section
+        authSection.style.display = 'none';
+        securedSection.style.display = 'block';
+        welcomeMsg.textContent = `Hello, ${username}! You have accessed the secured page.`;
+      }
+    });
+
+    // Logout
+    logoutBtn.addEventListener('click', () => {
+      securedSection.style.display = 'none';
+      authSection.style.display = 'block';
+      message.textContent = '';
+    });
+
+    // Optional: Auto-show secured page if user already logged in
+    const loggedInUser = localStorage.getItem('loggedInUser');
+    if (loggedInUser) {
+      authSection.style.display = 'none';
+      securedSection.style.display = 'block';
+      welcomeMsg.textContent = `Hello, ${loggedInUser}! You have accessed the secured page.`;
+    }
+  </script>
+</body>
+</html>
